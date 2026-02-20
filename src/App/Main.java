@@ -1,9 +1,6 @@
 package App;
 
-import modelo.Arturo;
-import modelo.Ingrediente;
-import modelo.IngredienteNolavable;
-import modelo.Receta;
+import modelo.*;
 
 public class Main {
     public static void main (String[] args){
@@ -36,6 +33,30 @@ public class Main {
         cebolla.lavar();
         carne.cocinar();
         hamburguesa.mostrarReceta();
+
+        //verifica si esta correcta la receta
+        boolean ok = hamburguesa.validarPreparacion();
+
+        //resultado para el cliente
+        if(ok) {
+            System.out.println("Cliente satisfecho");
+        }else{
+            System.out.println("Cliente molesto");
+        }
+
+        //prueba del sistema cliente
+        Cliente c1= new Cliente("Leler",10,hamburguesa);
+        c1.empezarAEsperar();
+        try {
+            Thread.sleep(4000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        c1.recibirPedido();
+
+
+
+
 
 
     }

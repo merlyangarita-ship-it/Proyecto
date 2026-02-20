@@ -20,5 +20,25 @@ public class Receta {
             i.estado();
         }
     }
+    public boolean validarPreparacion(){
+        for (Ingrediente i : ingredientes){
+            if (!(i instanceof IngredienteNolavable)){
+                if (! i.lavado){
+                    System.out.println("Error: "+i.nombre +"no lavado");
+                    return false;
+                }
+            }
+            if (i.nombre.equalsIgnoreCase("carne")){
+                if(! i.cocinado){
+                    System.out.println("Error: carne cruda!");
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    public String getNombre(){
+        return nombre;
+    }
 
 }
